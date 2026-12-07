@@ -1,0 +1,47 @@
+####################################################################################
+# 				How to Use  (Java port)
+# 
+# (1) Build the project
+#   make
+# (2) Run the executable (a small shell wrapper around 'java -cp build Main')
+#   ./main
+# (3) Clean the project
+#   make clean
+#
+# If you want to know more about makefile, please refer to:
+#
+#    https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html
+#
+# You can reuse this Makefile in different assignments/projects in COMP9024.
+# To be simple, please put your *.java files in the src directory.
+#
+#                                                                 COMP9024
+####################################################################################
+PROJ_ROOT_PATH = $(shell pwd)
+
+TARGET_EXE = main
+BUILD_DIR = build
+
+JAVA_SRC_FILES = $(shell find ./src -name "*.java")
+
+JAVAC = javac
+JFLAGS = -g -Xlint:all -Werror
+
+# the default target
+all: $(TARGET_EXE)
+
+# compile src/*.java into build/*.class, and generate the wrapper script ./main
+$(TARGET_EXE): $(JAVA_SRC_FILES)
+	@mkdir -p $(BUILD_DIR)
+	$(JAVAC) $(JFLAGS) -d $(BUILD_DIR) $(JAVA_SRC_FILES)
+	@printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec java -ea -cp "$$DIR/$(BUILD_DIR)" Main "$$@"\n' > $(TARGET_EXE)
+	@chmod +x $(TARGET_EXE)
+
+view:
+	find . -name "*.png" -a -not -name  "*NodeState.png" | sort | xargs feh -g 720x540 &
+
+# clean all the files generated
+clean:
+	rm -rf $(TARGET_EXE) $(BUILD_DIR)
+	find . -name "*.class" | xargs rm -f
+	find ./images -name "*.dot" | xargs rm -f
