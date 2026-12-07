@@ -1,0 +1,100 @@
+####################################################################################
+# 				How to Use  (Java port)
+# 
+# (1) Build the project
+#   make -f Makefile.V2
+# (2) Run the program
+#   ./main
+# (3) Clean the project
+#   make -f Makefile.V2 clean
+# 
+# If you want to know more about makefile, please refer to:
+#
+#    https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html
+#
+# You can reuse this Makefile in different assignments/projects in COMP9024.
+# To be simple, please put your *.java files in the src directory.
+#
+#                                                                COMP9024
+####################################################################################
+PROJ_ROOT_PATH = $(shell pwd)
+
+
+TARGET_EXE = main
+BUILD_DIR = build
+
+JAVA_SRC_FILES = $(shell find ./src -name "*.java")
+
+# src/*.java  --->  build/*.class
+CLASS_FILES_IN_BUILD = $(subst ./src/,$(BUILD_DIR)/,$(JAVA_SRC_FILES:.java=.class))
+
+# src/*.java  --->  build/*.d
+D_FILES_IN_BUILD = $(subst ./src/,$(BUILD_DIR)/,$(JAVA_SRC_FILES:.java=.d))
+
+# the class names, e.g., Main MyAdd MySub
+CLASS_NAMES = $(notdir $(JAVA_SRC_FILES:.java=))
+
+JAVAC = javac
+JFLAGS = -Xlint:all -Werror -g -implicit:none -sourcepath src -cp $(BUILD_DIR)
+
+# create a directory  
+$(shell mkdir -p $(BUILD_DIR))
+
+# the default target
+all: 
+	make -f Makefile.V2 $(TARGET_EXE)
+
+# generate the target (a wrapper script running "java -cp build Main"),
+# which depends on the "build/*.class" files
+$(TARGET_EXE):  $(CLASS_FILES_IN_BUILD)
+	@printf '#!/bin/sh\nDIR=$$(cd "$$(dirname "$$0")" && pwd)\nexec java -cp "$$DIR/$(BUILD_DIR)" Main "$$@"\n' > $(TARGET_EXE)
+	@chmod +x $(TARGET_EXE)
+
+# How to generate a "build/*.class" from a "src/*.java"
+$(BUILD_DIR)/%.class: src/%.java
+	@mkdir -p $(shell dirname $@)
+	$(JAVAC) $(JFLAGS) -d $(BUILD_DIR) $<
+
+# https://www.gnu.org/software/make/manual/html_node/Include.html
+# include the *.d files
+-include $(D_FILES_IN_BUILD)
+
+##############################################################################
+# Please refer to:  
+#    https://www.gnu.org/software/make/manual/html_node/Automatic-Prerequisites.html
+#
+# Generate dependency files (*.d) for the Java files (*.java).
+# A "*.java" file may use multiple other classes (like a "*.c" file includes multiple "*.h" files).
+# In C, we use 'gcc -MM'. There is no 'javac -MM', so we use 'grep -w' to find
+# which class names (e.g., MyAdd, MySub) are mentioned in a *.java file.
+# The dependency relationships in makefile can be seen as a DAG (Directed Acyclic Graph).
+#
+# For example:
+#      src/Main.java  --->  build/Main.d
+# 
+#      The dependency contained in build/Main.d:
+#
+#          build/Main.class build/Main.d : src/Main.java src/MyAdd.java src/MySub.java
+#
+#      $@      
+#                       the name of the target being generated,  e.g., build/Main.d
+#      $<      
+#                       the first prerequisite (usually a source file), e.g., src/Main.java
+#      $*               
+#                       an automatic variable which will expand to the stem of the target 
+#                       (the text matching the % in the pattern).
+#                       If $@ is "build/Main.d", $* will be "Main" in this pattern.
+############################################################################
+$(BUILD_DIR)/%.d: src/%.java
+	mkdir -p $(shell dirname $@); \
+	deps="$<"; \
+	for c in $(CLASS_NAMES); do \
+		if [ "$$c" != "$*" ] && grep -qw "$$c" $<; then deps="$$deps src/$$c.java"; fi; \
+	done; \
+	echo "$(BUILD_DIR)/$*.class $@ : $$deps" > $@
+
+# clean all the files generated	
+clean:
+	rm -rf $(TARGET_EXE) $(BUILD_DIR)
+	find . -name "*.class" | xargs rm -f
+	find . -name "*.d" | xargs rm -f

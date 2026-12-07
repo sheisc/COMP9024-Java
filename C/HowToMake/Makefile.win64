@@ -1,0 +1,50 @@
+####################################################################################
+#               How to Use  (Java port)
+# 
+# (1) Build the project
+#   make -f Makefile.win64 main
+# (2) Run the program
+#   main.bat
+# (3) Clean the project
+#   make -f Makefile.win64 clean
+#
+# If you want to know more about makefile, please refer to:
+#
+#    https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html
+#
+# You can reuse this Makefile in different assignments/projects in COMP9024.
+# To be simple, please put your *.java files in the src directory.
+#
+#                                                                 COMP9024
+####################################################################################
+# Target (a batch file running "java -cp build Main")
+TARGET_EXE := main.bat
+
+# Build directory
+BUILD_DIR := build
+
+# Finding source files
+JAVA_SRC_FILES := $(wildcard src/*.java)
+
+# Compiler and flags
+JAVAC := javac
+JFLAGS := -Xlint:all -Werror -g
+
+# Default target
+all: $(TARGET_EXE)
+
+# Explicitly define the 'main' target
+main: $(TARGET_EXE)
+
+# Compile all the *.java files and generate the batch file
+$(TARGET_EXE): $(JAVA_SRC_FILES)
+	@echo "Compiling $(JAVA_SRC_FILES)"
+	$(JAVAC) $(JFLAGS) -d $(BUILD_DIR) $(JAVA_SRC_FILES)
+	@echo "Generating $(TARGET_EXE)"
+	echo java -cp $(BUILD_DIR) Main %* > $(TARGET_EXE)
+
+# Clean all the files generated
+clean:
+	@echo "Cleaning up..."
+	del /f /q $(TARGET_EXE)
+	rmdir /s /q $(BUILD_DIR)
