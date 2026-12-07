@@ -183,7 +183,7 @@ click **Terminal -> Run Build Task**
 
 ### 2.3 Debug the project in VS Code
 
-Open src/expr.c, and click to add a breakpoint (say, line 105).
+Open src/Expr.java, and click to add a breakpoint (say, line 168).
 
 Then, click **Run -> Start Debugging**
 
