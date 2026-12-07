@@ -34,7 +34,7 @@ all: $(TARGET_EXE)
 $(TARGET_EXE): $(JAVA_SRC_FILES)
 	@mkdir -p $(BUILD_DIR)
 	$(JAVAC) $(JFLAGS) -d $(BUILD_DIR) $(JAVA_SRC_FILES)
-	@printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec java -cp "$$DIR/$(BUILD_DIR)" Main "$$@"\n' > $(TARGET_EXE)
+	@printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec java -ea -cp "$$DIR/$(BUILD_DIR)" Main "$$@"\n' > $(TARGET_EXE)
 	@chmod +x $(TARGET_EXE)
 
 view:
