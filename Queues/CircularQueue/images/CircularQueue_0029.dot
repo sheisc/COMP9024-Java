@@ -1,0 +1,24 @@
+digraph CircularQueue {
+rankdir="LR";
+"0xfffffffffffffff8" [label="size=8, n=1"]  
+"0xfffffffffffffff8" -> "0x5555305068a0" [style=invis] 
+"0x5555305068a0" -> "0x5555305068a8" 
+"0x5555305068a0" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068a8" -> "0x5555305068b0" 
+"0x5555305068a8" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068b0" -> "0x5555305068b8" 
+"0x5555305068b0" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068b8" -> "0x5555305068c0" 
+"0x5555305068b8" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068c0" -> "0x5555305068c8" 
+"0x5555305068c0" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068c8" -> "0x5555305068d0" 
+"0x5555305068c8" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0x5555305068d0" -> "0x5555305068d8" 
+"0x5555305068d0" [label="10"] [shape=box] 
+"0xfffffffffffffff0" -> {"0x5555305068d0"}  [color=orange]
+"0xfffffffffffffff0" [label="head=6"] [shape=hexagon]
+"0x5555305068d8" [label=" "] [color=grey] [shape=box] [style=filled] 
+"0xffffffffffffffe8" -> {"0x5555305068d8"}  [color=blue]
+"0xffffffffffffffe8" [label="tail=7"] [shape=hexagon]
+}
