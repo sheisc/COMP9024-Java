@@ -268,7 +268,7 @@ click **Terminal -> Run Build Task**
 
 #### 2.3 Debug the project in VS Code
 
-Open src/Main.java, and click to add a breakpoint (say, line 58).
+Open src/Main.java, and click to add a breakpoint (say, line 57).
 
 Then, click **Run -> Start Debugging**
 
