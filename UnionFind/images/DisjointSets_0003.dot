@@ -1,0 +1,10 @@
+digraph DisjointSets {
+"0x5557ad041f30" -> "0x5557ad041f40" 
+"0x5557ad041f30" [label="i=0_r=1"] [shape=box]
+"0x5557ad041f38" [label="i=1_r=2"] [shape=box]
+"0x5557ad041f40" [label="i=2_r=2"] [shape=box]
+"0x5557ad041f48" -> "0x5557ad041f38" 
+"0x5557ad041f48" [label="i=3_r=1"] [shape=box]
+"0x5557ad041f50" -> "0x5557ad041f40" 
+"0x5557ad041f50" [label="i=4_r=1"] [shape=box]
+}
